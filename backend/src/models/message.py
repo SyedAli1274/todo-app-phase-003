@@ -6,7 +6,7 @@ from sqlalchemy import JSON
 
 
 class MessageBase(SQLModel):
-    conversation_id: str = Field(foreign_key="conversation.id", index=True, ondelete="CASCADE")  # Foreign key to conversation
+    conversation_id: str = Field(foreign_key="conversation.id", index=True)  # Foreign key to conversation
     role: str = Field(regex="^(user|assistant)$")  # Either "user" or "assistant"
     content: str
     metadata_json: Optional[Dict[str, Any]] = Field(default=None, sa_type=JSON)

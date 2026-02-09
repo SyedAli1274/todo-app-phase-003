@@ -6,7 +6,7 @@ from sqlalchemy import JSON
 
 
 class ConversationBase(SQLModel):
-    user_id: uuid.UUID = Field(foreign_key="users.id", index=True, ondelete="CASCADE")  # Foreign key to users table
+    user_id: uuid.UUID = Field(foreign_key="users.id", index=True)  # Foreign key to users table
     metadata_json: Optional[Dict[str, Any]] = Field(default=None, sa_type=JSON)
 
 

@@ -19,20 +19,31 @@ DATABASE_URL = os.getenv(
     "postgresql://user:password@ep-xyz.region.neon.tech/dbname?sslmode=require"
 )
 
-# Create sync engine for SQLModel (optimized for Neon PostgreSQL)
-sync_engine = create_engine(
-    DATABASE_URL,
-    echo=False,
-    pool_size=5,
-    max_overflow=10,
-    pool_pre_ping=True,
-    pool_recycle=300,  # Reduced recycle time for Neon
-    connect_args={
-        "sslmode": "require",
-        "connect_timeout": 10,
-        # Removed statement_timeout options as they're not supported by Neon
-    }
-)
+# Create sync engine for SQLModel
+if DATABASE_URL.startswith("postgresql"):
+    # PostgreSQL-specific settings
+    sync_engine = create_engine(
+        DATABASE_URL,
+        echo=False,
+        pool_size=5,
+        max_overflow=10,
+        pool_pre_ping=True,
+        pool_recycle=300,  # Reduced recycle time for Neon
+        connect_args={
+            "sslmode": "require",
+            "connect_timeout": 10,
+            # Removed statement_timeout options as they're not supported by Neon
+        }
+    )
+else:
+    # SQLite settings
+    sync_engine = create_engine(
+        DATABASE_URL,
+        echo=False,
+        connect_args={
+            "timeout": 10,
+        }
+    )
 
 
 def get_db() -> Generator[Session, None, None]:
